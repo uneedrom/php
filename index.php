@@ -26,9 +26,10 @@ class Lion extends Animal
         parent::__construct($weight, $age, $color);
         $this->griva = $griva;
     }
-    function roar()
+    function calculateDailyFood()
     {
-        echo "Лев рычит. Грива: $this->griva см";
+        $food = $this->weight * 0.06;
+        echo "Суточная норма мяса: " . round($food, 1) . " кг";
     }
     function getInfo()
     {
@@ -46,9 +47,10 @@ class Rabbit extends Animal
         $this->ushi = $ushi;
     }
 
-    function jump()
+    function calculateSluhRange()
     {
-        echo "Кроль прыгает. Уши: $this->ushi см";
+        $range = $this->ushi * 5;
+        echo "Дальность слуха: до $range метров";
     }
 
     function getInfo()
@@ -67,9 +69,10 @@ class Wolf extends Animal
         $this->staya = $staya;
     }
 
-    function voi()
+    function calculateHunt()
     {
-        echo "Вол завывает. Стая: $this->staya особей";
+        $success = 40 + ($this->staya * 7);
+        echo "Успешная охота стаи: " . $success . "%";
     }
 
     function getInfo()
@@ -138,56 +141,56 @@ $result = formValidate();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ПР 6</title>
     <style>
-    body {
-        font-family: 'Manrope', Arial, sans-serif;
-        max-width: 600px;
-        margin: 50px auto;
-        padding: 20px;
-    }
+        body {
+            font-family: 'Manrope', Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
 
-    .form-group {
-        margin-bottom: 15px;
-    }
+        .form-group {
+            margin-bottom: 15px;
+        }
 
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-    }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
 
-    input[type="text"],
-    input[type="tel"],
-    input[type="email"] {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #ddd;
-        border-radius: 12px;
-        box-sizing: border-box;
-    }
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
 
-    button {
-        background: #007cba;
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 20px;
-        cursor: pointer;
-    }
+        button {
+            background: #007cba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
 
-    button:hover {
-        background: #005a87;
-    }
+        button:hover {
+            background: #005a87;
+        }
 
-    .error {
-        color: red;
-        margin: 10px 0;
-    }
+        .error {
+            color: red;
+            margin: 10px 0;
+        }
 
-    .success {
-        color: green;
-        margin: 10px 0;
-        font-weight: bold;
-    }
+        .success {
+            color: green;
+            margin: 10px 0;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -195,17 +198,17 @@ $result = formValidate();
     <h2>Форма</h2>
 
     <? if ($result['success']) { ?>
-    <div class="success">Форма успешно отправлена</div>
+        <div class="success">Форма успешно отправлена</div>
     <? } ?>
 
     <? if (!empty($result['errors'])) { ?>
-    <div class="errors">
-        <? foreach ($result['errors'] as $error) { ?>
-        <div class="error">
-            <?= $error ?>
+        <div class="errors">
+            <? foreach ($result['errors'] as $error) { ?>
+                <div class="error">
+                    <?= $error ?>
+                </div>
+            <? } ?>
         </div>
-        <? } ?>
-    </div>
     <? } ?>
 
     <form method="POST">
@@ -233,19 +236,19 @@ $result = formValidate();
         <div class="animal-card">
             <h3>Лев</h3>
             <p><strong>Информация:</strong> <?= $lion->getInfo() ?></p>
-            <p><strong>Метод:</strong> <?= $lion->roar() ?></p>
+            <div> <?= $lion->calculateDailyFood() ?></div>
         </div>
 
         <div class="animal-card">
             <h3>Кролик</h3>
             <p><strong>Информация:</strong> <?= $rabbit->getInfo() ?></p>
-            <p><strong>Метод:</strong> <?= $rabbit->jump() ?></p>
+            <div> <?= $rabbit->calculateSluhRange() ?></div>
         </div>
 
         <div class="animal-card">
             <h3>Волк</h3>
             <p><strong>Информация:</strong> <?= $wolf->getInfo() ?></p>
-            <p><strong>Метод:</strong> <?= $wolf->voi() ?></p>
+            <div> <?= $wolf->calculateHunt() ?></div>
         </div>
     </div>
 </body>
